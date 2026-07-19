@@ -1,0 +1,18 @@
+bundle:
+  name: GCoffeShop_DataPlatform
+
+workspace:
+  host: https://dbc-8488cd8a-52f8.cloud.databricks.com/
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/dev
+
+  prod:
+    workspace:
+      root_path: /Shared/.bundle/${bundle.name}/prod
